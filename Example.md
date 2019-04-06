@@ -4,22 +4,22 @@
 Message类需用使用@MessageMeta绑定模块号与cmd。 业务模块号在Modules申明，而cmd在对应的业务模块内部自行定义即可，无需统一管理。  
 需要特别注意的是，如果协议字段本身是一个javabean，那么改字段也需要与Message同样的申明。  
 ## 业务协议绑定  
-1.一个模块的所有业务处理都放在一个门面层进行统一管理，门面类以_Facade作为后缀，并用spring的@Controller注解。  
-2.绑定请求消息与对应的Method方法，使用@RequestMapper注解，获取请求参数后，转交给对应的业务管理类。  
-3.业务类以_Service作为后缀，并用spring的@Service注解。  
+1. 一个模块的所有业务处理都放在一个门面层进行统一管理，门面类以_Facade作为后缀，并用spring的@Controller注解。  
+2. 绑定请求消息与对应的Method方法，使用@RequestMapper注解，获取请求参数后，转交给对应的业务管理类。  
+3. 业务类以_Service作为后缀，并用spring的@Service注解。  
 如下所示：  
 ```
-	@Controller
-	public class LoginFacade {
-	
-		@Autowired
-		private LoginService loginService;
-	
-		@RequestMapping
-		public void reqAccountLogin(IoSession session, ReqAccontLogin request) {
-			loginService.handleAccountLogin(session, request.getAccountId(), request.getPassword());
-		}
+@Controller
+public class LoginFacade {
+
+	@Autowired
+	private LoginService loginService;
+
+	@RequestMapping
+	public void reqAccountLogin(IoSession session, ReqAccontLogin request) {
+		loginService.handleAccountLogin(session, request.getAccountId(), request.getPassword());
 	}
+}
 ```
 ## 数据的持久化  
 该框架使用Springdatajpa，处理orm问题非常简单。当你有个db数据需要持久化，比如Player对象，只需要让该类继承BaseEntity, 同时Player类加上@Entity，然后在各个需要持久化的字段加上@Column注解。需要特别注意的是，每个BaseEntity至少需要一个字段使用@Id注解作为主键。当然，您也需要申明对应的dao文件。  
@@ -30,14 +30,16 @@ Message类需用使用@MessageMeta绑定模块号与cmd。 业务模块号在Mod
 ## 缓存系统  
 缓存直接使用了springCache,具体实现为ehache第三方库。  
 springcache最常用的是@Cacheable和@Cacheput两个注解了，具体使用方法可参考其他博客教程。例子如下：  
-`@Cacheable(cacheNames = "player")
+```
+@Cacheable(cacheNames = "player")
 public Player getPlayer(long id) {
 	PlayerEnt playerEnt = playerDao.getOne(id);
 	Player player = new Player();
 	player.setId(id);
 	player.setPlayerEnt(playerEnt);
 	return player;
-}`  
+}
+``` 
 ## 事件驱动模型  
 比如一个玩家升级事件，您只需实现BaseEvent接口，如下：  
 `public class PlayerLevelUpEvent implements BaseEvent {
