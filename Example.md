@@ -18,7 +18,7 @@ public class LoginFacade {
 	public void reqAccountLogin(IoSession session, ReqAccontLogin request) {
 		loginService.handleAccountLogin(session, request.getAccountId(), request.getPassword());
 	}
-}`  
+}`
 ## 数据的持久化  
 该框架使用Springdatajpa，处理orm问题非常简单。当你有个db数据需要持久化，比如Player对象，只需要让该类继承BaseEntity, 同时Player类加上@Entity，然后在各个需要持久化的字段加上@Column注解。需要特别注意的是，每个BaseEntity至少需要一个字段使用@Id注解作为主键。当然，您也需要申明对应的dao文件。  
 当entity需要插入或者更新时，您只需使用一下代码即可。  
