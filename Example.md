@@ -42,7 +42,8 @@ public Player getPlayer(long id) {
 ``` 
 ## 事件驱动模型  
 比如一个玩家升级事件，您只需实现BaseEvent接口，如下：  
-`public class PlayerLevelUpEvent implements BaseEvent {
+```
+public class PlayerLevelUpEvent implements BaseEvent {
 
 	private Player player;
 
@@ -55,23 +56,29 @@ public Player getPlayer(long id) {
 		return player;
 	}
 
-}`  
+}  
+```  
 然后，其他facade层就可以捕捉该事件了，如下：  
-`@Subscribe
+```  
+@Subscribe
     public void onPlayerLevelUp(PlayerLevelUpEvent upEvent) {
-}`  
+}  
+```  
 ## GM命令支持  
 GM命令，可以视为游戏的金手指，允许你快速修改内存数据。笔者见过很多的游戏项目，所有gm的处理都放在同一个类文件，其代码行数往往超过5K行。有感于此，我们的gm命令处理将放在对应的模块里，只留一个枚举类统一管理gm命令的指令名称，如下：  
-`public enum GmCommands {
+```  
+public enum GmCommands {
 
 	/**
 	 * 设置玩家等级 [level]
 	 */
 	LEVEL,
 
-}`  
+}  
+```  
 具体的逻辑处理放在facade层，如下：  
-`public class PlayerFacade {
+```  
+public class PlayerFacade {
 
 	@GmHandler(cmd = GmCommands.LEVEL)
 	public void gmSetLevel(Player player, int level) {
@@ -81,4 +88,5 @@ GM命令，可以视为游戏的金手指，允许你快速修改内存数据。
 		EventBus.getInstance().post(new PlayerLevelUpEvent(player));
 	}
 
-}`  
+}  
+```
