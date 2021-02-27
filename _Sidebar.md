@@ -1,6 +1,6 @@
 ## Getting Started  
 *  [Home](https://github.com/kingston-csj/mmorpg/wiki)  
-*  [Examples](https://github.com/kingston-csj/mmorpg/wiki/Examples)  
+*  [Examples](https://github.com/kingston-csj/mmorpg/wiki/Example)  
 
 ## Communicaiton  
 *  [FAQ](https://github.com/kingston-csj/mmorpg/wiki/FAQ)  
